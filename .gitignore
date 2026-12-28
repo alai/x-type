@@ -1,0 +1,19 @@
+# Keep build output, local settings and imported fonts out of version control.
+/dist/
+*.zip
+*.crx
+*.pem
+*.key
+*.p12
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.ttc
+.env
+.env.*
+.DS_Store
+._*
+__MACOSX/
+__pycache__/
+node_modules/

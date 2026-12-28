@@ -1,0 +1,104 @@
+/* All overrides disappear when the root attribute is removed. */
+:root[data-xt-theme] {
+  --xt-theme-panel: color-mix(in srgb, var(--xt-theme-surface) 95%, var(--xt-theme-ink));
+  --xt-theme-hover: color-mix(in srgb, var(--xt-theme-surface) 90%, var(--xt-theme-ink));
+  --xt-theme-border: color-mix(in srgb, var(--xt-theme-surface) 76%, var(--xt-theme-ink));
+  --xt-theme-muted: color-mix(in srgb, var(--xt-theme-ink) 93%, var(--xt-theme-surface));
+  color-scheme: var(--xt-theme-scheme);
+  background-color: var(--xt-theme-surface) !important;
+  color: var(--xt-theme-ink) !important;
+
+  & :is(body, :where(#react-root), main, header[role=banner], [data-testid=primaryColumn], [data-testid=sidebarColumn],
+        [data-testid=cellInnerDiv], article[data-testid=tweet], [role=tablist]) {
+    background-color: var(--xt-theme-surface) !important;
+    color: var(--xt-theme-ink) !important;
+    border-color: var(--xt-theme-border) !important;
+  }
+  /* In X some rail and sticky-header wrappers carry their own opaque background. */
+  & :is(header[role=banner],main) :is(.r-kemksi,.r-14lw9ot,
+        [style*="background-color: rgb(0, 0, 0)"],[style*="background-color: rgb(255, 255, 255)"],
+        [style*="background-color: rgb(21, 32, 43)"],[style*="background-color: rgba(0, 0, 0, 0.8)"],
+        [style*="background-color: rgba(255, 255, 255, 0.8)"],[style*="background-color: rgba(21, 32, 43, 0.8)"]):not(:where(button,button *,a,a *,[role=button],[role=button] *,[data-testid*=Avatar] *,[data-testid=tweetPhoto] *,[data-testid=videoPlayer] *)) {
+    background-color: var(--xt-theme-surface) !important;
+  }
+  /* The sticky app bar and the new-posts pill share an outer wrapper. */
+  & [data-testid=primaryColumn] .r-aqfbo4 {
+    & div:has([data-testid=app-bar-back]) {
+      background-color: var(--xt-theme-surface) !important;
+    }
+    & [data-testid=app-bar-back] :is([dir], svg) {
+      color: var(--xt-theme-ink) !important;
+    }
+  }
+  & :is([role=dialog], [role=menu], [role=listbox], [data-testid=Dropdown], [data-testid=placementTracking] > div[role=menu],
+        [data-testid=sidebarColumn] section, [data-testid=SearchBox_Search_Input]) {
+    background-color: var(--xt-theme-panel) !important;
+    color: var(--xt-theme-ink) !important;
+    border-color: var(--xt-theme-border) !important;
+  }
+  & :is([data-testid=User-Name], [data-testid=User-Name] span, nav a, nav a span,
+        nav button, nav button span, nav [role=button], nav [role=button] span,
+        header[role=banner] [role=button], [role=tab], [role=tab] span, [role=heading],
+        [role=heading] span, [role=menuitem], [role=menuitem] span,
+        [contenteditable=true], [data-testid=sidebarColumn] [dir=auto]) {
+    color: var(--xt-theme-ink) !important;
+  }
+  & :is([data-testid=tweet-text-show-more-link],
+        nav a[aria-current=page], nav a[aria-current=page] span,
+        [role=tab][aria-selected=true] :is([dir], span)) {
+    color: var(--xt-theme-link) !important;
+  }
+  /* The glyph also identifies the timeline button when X localizes its label. */
+  & :is(button[aria-label="Manage timelines"], [data-testid=primaryColumn] button:has(path[d="M11 11V4h2v7h7v2h-7v7h-2v-7H4v-2h7z"])) {
+    background-color: var(--xt-theme-surface) !important;
+    &:hover { background-color: var(--xt-theme-hover) !important; }
+    & [dir], & svg { color: var(--xt-theme-link) !important; }
+    & svg { fill: currentColor !important; }
+    & span[style*="border-bottom"] { border-bottom-color: var(--xt-theme-link) !important; }
+  }
+  /* X paints the selected tab's underline on a separate, empty element. */
+  & [role=tablist] [role=tab][aria-selected=true] :is(div,span):empty:is(
+      [style*="background-color"], .r-1kihuf0, .r-1p0dtai) {
+    background-color: var(--xt-theme-accent) !important;
+  }
+  /* X also applies this inset-shadow class to the J/K selection independently of :focus-visible. */
+  & :is(article[data-testid=tweet], [data-testid=cellInnerDiv]:has(article[data-testid=tweet]),
+        [data-testid=cellInnerDiv] [tabindex]:has(article[data-testid=tweet])):focus-visible,
+  & article[data-testid=tweet].r-ukrunq {
+    outline: 2px solid var(--xt-theme-accent) !important;
+    outline-offset: -2px !important;
+    box-shadow: none !important;
+  }
+  & :is(time, [data-testid=tweet] [role=group]) {
+    color: var(--xt-theme-muted) !important;
+  }
+  & :is([data-testid=cellInnerDiv] > div, [data-testid=sidebarColumn] section, [role=separator],
+        [data-testid=tweet] [role=link][tabindex="0"], [data-testid=primaryColumn] > div) {
+    border-color: var(--xt-theme-border) !important;
+  }
+  & :is(nav a, nav button, [role=menuitem], article[data-testid=tweet]):hover {
+    background-color: var(--xt-theme-panel) !important;
+  }
+  & :is([data-testid=SideNav_NewTweet_Button], [data-testid=tweetButton], [data-testid=tweetButtonInline]) {
+    background-color: var(--xt-theme-accent) !important;
+    color: var(--xt-theme-on-accent) !important;
+    & :is(span,div,svg) { color: var(--xt-theme-on-accent) !important; }
+  }
+}
+
+/* Article titles, Draft blocks and table cells can each set their own inline
+   colors. Keep the reading palette independent of the typography switch. */
+@scope (:root[data-xt-theme] :is([data-testid="tweetText"], [data-testid="twitter-article-title"],
+    [data-testid="twitterArticleRichTextView"], [data-testid="longformRichTextComponent"]))
+    to (:is(.immersive-translate-target-wrapper, .immersive-translate-target-inner,
+    .immersive-translate-target-translation-block-wrapper, pre, code, button, [role="button"],
+    [contenteditable="true"], [aria-hidden="true"], [data-testid="tweet"])) {
+  :scope, :scope :where(div,span,b,strong,em,p,li,blockquote,h1,h2,h3,h4,h5,h6,td,th) {
+    color: var(--xt-theme-ink) !important;
+  }
+  :scope :is(a,[role="link"]), :scope :is(a,[role="link"]) :where(div,span,b,strong,em) {
+    color: var(--xt-theme-link) !important;
+  }
+  :scope :is(table,tr,th,td) { border-color: var(--xt-theme-border) !important; }
+  :scope th { background-color: var(--xt-theme-panel) !important; }
+}

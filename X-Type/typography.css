@@ -1,0 +1,63 @@
+/* Leave translations and hidden inline content alone. X can mark the entire
+   timeline aria-hidden behind a photo viewer without hiding it visually. */
+@scope (:root) to (:is(.immersive-translate-target-wrapper, .immersive-translate-target-inner,
+    .immersive-translate-target-translation-block-wrapper, pre, code, button, [role="button"],
+    [contenteditable="true"], [data-xt-base] [aria-hidden="true"])) {
+  [data-xt-base="zh"], [data-xt-run="zh"] {
+    --xt-family: var(--xt-zh-font);
+    --xt-size: var(--xt-zh-size);
+    --xt-space: var(--xt-zh-space);
+    --xt-weight: var(--xt-zh-weight);
+  }
+  [data-xt-base="latin"], [data-xt-run="latin"] {
+    --xt-family: var(--xt-latin-font);
+    --xt-size: var(--xt-latin-size);
+    --xt-space: var(--xt-latin-space);
+    --xt-weight: var(--xt-latin-weight);
+  }
+  [data-xt-base="zh"], [data-xt-line="zh"] { --xt-line: var(--xt-zh-line); }
+  [data-xt-base="latin"], [data-xt-line="latin"] { --xt-line: var(--xt-latin-line); }
+  [data-xt-base][data-xt-multiline] { --xt-line: min(var(--xt-zh-line), var(--xt-latin-line)); }
+
+  [data-xt-base], [data-xt-base] :is(div,span,a) {
+    font-family: var(--xt-family) !important;
+    letter-spacing: var(--xt-space) !important;
+  }
+
+  /* Keep X's heading hierarchy and the author's inline emphasis. */
+  [data-xt-base]:not(:is([data-testid="twitter-article-title"],h1,h2,h3,h4,h5,h6)) {
+    &, & :is(div,span,a) {
+      font-size: var(--xt-size) !important;
+      line-height: var(--xt-line) !important;
+    }
+
+    /* Start unstyled article prose at the regular tweet weight. Keep the
+       per-language overrides below on the text itself, including mixed runs. */
+    &:where([data-block="true"], td) {
+      font-weight: normal !important;
+      font-variation-settings: normal !important;
+    }
+
+    /* Draft also writes ordinary weights inline. Only protect emphasis. */
+    :root[data-xt-weight-zh] &:is([data-xt-text="zh"], [data-xt-run="zh"]),
+    :root[data-xt-weight-zh] & :is([data-xt-text="zh"], [data-xt-run="zh"]),
+    :root[data-xt-weight-latin] &:is([data-xt-text="latin"], [data-xt-run="latin"]),
+    :root[data-xt-weight-latin] & :is([data-xt-text="latin"], [data-xt-run="latin"]) {
+      &:not(:where(b, strong, th, :is(b, strong, th, [data-offset-key]:is(
+          [style*="font-weight: bold"], [style*="font-weight:bold"],
+          [style*="font-weight: 600"], [style*="font-weight: 700"],
+          [style*="font-weight: 800"], [style*="font-weight: 900"])) *)) {
+        font-weight: var(--xt-weight) !important;
+        font-variation-settings: "wght" var(--xt-weight) !important;
+      }
+    }
+  }
+
+  :root[data-xt-smoothing-zh] :is([data-xt-text="zh"], [data-xt-run="zh"]) {
+    -webkit-font-smoothing: var(--xt-zh-smoothing) !important;
+  }
+
+  :root[data-xt-smoothing-latin] :is([data-xt-text="latin"], [data-xt-run="latin"]) {
+    -webkit-font-smoothing: var(--xt-latin-smoothing) !important;
+  }
+}

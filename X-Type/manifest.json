@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "X Type · Typography",
+  "description": "自定义 X 的中西文排版、主题配色和时间线新帖提示。",
+  "version": "0.11.4",
+  "permissions": [
+    "storage",
+    "fontSettings"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "typography.js",
+        "fonts.js",
+        "navigation.js",
+        "themes.js",
+        "new-posts.js",
+        "panel.js"
+      ],
+      "css": [
+        "typography.css",
+        "themes.css",
+        "new-posts.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  }
+}

@@ -1,0 +1,55 @@
+[data-xt-posts-replaced] { opacity: 0 !important; pointer-events: none !important; }
+
+/* The button sits between the painted tab strip and the manage button.
+   Paint their shared row so the scrolling timeline cannot show through the gaps. */
+:root[data-xt-theme] [data-testid="primaryColumn"] div:has(> #xt-new-posts) {
+  background-color: var(--xt-theme-surface) !important;
+}
+
+#xt-new-posts {
+  --posts-link: var(--xt-theme-link, #1d9bf0);
+  --posts-fill: var(--xt-theme-accent, #1d9bf0);
+  --posts-on-fill: var(--xt-theme-on-accent, #fff);
+  display: inline-flex;
+  appearance: none;
+  flex: 0 1 auto;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
+  max-width: min(9em, 20vw);
+  min-height: 32px;
+  margin-inline: 0;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--posts-link) !important;
+  opacity: var(--xt-posts-opacity, .85);
+  font: 600 12px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#xt-new-posts .xt-posts-label { overflow: hidden; text-overflow: ellipsis; color: inherit !important; }
+#xt-new-posts .xt-posts-arrow { font-size: 1.15em; color: inherit !important; }
+#xt-new-posts .xt-posts-avatars { display: inline-flex; }
+#xt-new-posts .xt-posts-avatars:empty { display: none; }
+#xt-new-posts img { width: 1.2em; height: 1.2em; border-radius: 50%; }
+#xt-new-posts img + img { margin-inline-start: -.4em; }
+#xt-new-posts[data-style="subtle"] { border-color: var(--xt-theme-border, currentColor); }
+#xt-new-posts[data-style="dot"] .xt-posts-arrow { font-size: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--posts-fill); }
+#xt-new-posts[data-style="solid"], #xt-new-posts.xt-posts-flash {
+  background: var(--posts-fill) !important; color: var(--posts-on-fill) !important;
+}
+#xt-new-posts:focus-visible { outline: 2px solid var(--posts-link); outline-offset: -2px; }
+#xt-new-posts[data-hover-full]:hover, #xt-new-posts:focus-visible { opacity: 1; }
+#xt-new-posts:enabled:hover { background: var(--xt-theme-hover, color-mix(in srgb, currentColor 10%, transparent)); }
+#xt-new-posts.xt-posts-flash { animation: xt-posts-flash .75s ease-out; }
+@keyframes xt-posts-flash { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { #xt-new-posts.xt-posts-flash { animation: none; } }
+@media (max-width: 600px) {
+  #xt-new-posts { padding-inline: 4px; }
+  #xt-new-posts :is(.xt-posts-label, .xt-posts-avatars) { display: none; }
+}
